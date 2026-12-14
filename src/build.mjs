@@ -324,6 +324,10 @@ function insightBlock(i) {
   const r = counts[i] > 0 ? A.routeFromEarly(i) : null;
   if (r && !r.owned) parts.push(`<p>Starting only from low-level Pals (wild level ${EARLY_MAX_LEVEL} or lower), the fewest breeding steps to ${nm} is <a href="/planner/#t=${p.slug}"><b>${r.steps.length}</b></a>. This is a theoretical minimum-level start, not a practical route, because it ignores higher-level Pals you can catch. Tick the Pals you own and the <a href="/planner/#t=${p.slug}">planner</a> gives a realistic route.</p>`);
   if (anubisRoute && anubisRoute.members.has(i) && p.slug !== 'anubis') parts.push(`<p>${nm} is part of a short 4-step route to Anubis that we checked against our breeding table: <a href="/guide/how-to-breed-anubis/">how to breed Anubis</a>.</p>`);
+  if (anubisRoute && p.slug === 'anubis') {
+    const items = anubisRoute.steps.map((s) => pairItem(`${palLink(pals[s.a])}`, 'plus', `${palLink(pals[s.b])}<small class="with">gives ${esc(pals[s.child].name)}</small>`));
+    parts.push(`<p><b>A ${anubisRoute.steps.length}-step route (checked against our breeding table)</b></p>${pairList(items)}<p class="muted small">Each step needs one male and one female. The data does not show where to catch these Pals or when you can unlock them. Details and what we have not verified: <a href="/guide/how-to-breed-anubis/#unverified">how to breed Anubis</a>.</p>`);
+  }
   const note = verification.notes[p.slug];
   if (note) parts.push(`<p class="note">${icon('info')}<span>${esc(note)}</span></p>`);
   const guides = [GUIDE_LINKS.power, GUIDE_LINKS.mech, ['/guide/breeding-combinations/', 'Breeding combos'], ...(p.slug === 'anubis' ? [['/guide/how-to-breed-anubis/', 'How to breed Anubis']] : [GUIDE_LINKS.easy]), ...(p.collab ? [['/guide/terraria-collaboration-pals/', 'All Terraria collaboration Pals']] : [])];

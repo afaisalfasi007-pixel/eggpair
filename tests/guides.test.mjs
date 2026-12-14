@@ -160,3 +160,22 @@ test('every guide has at least 6 other pages linking to it', { skip: !built && '
   }
   for (const g of GUIDE_LIST) assert.ok((inbound[g.path]?.size || 0) >= 6, `${g.path} has ${inbound[g.path]?.size || 0} inbound links`);
 });
+
+test('Anubis guide leads with a quick answer and keeps its caveats in one place', { skip: !built && 'run npm run build first' }, () => {
+  const html = page('/guide/how-to-breed-anubis/');
+  const qa = html.indexOf('aria-label="Quick answer"');
+  const facts = html.indexOf('Quick facts (from the data)');
+  assert.ok(qa > 0 && qa < facts, 'quick answer must come before the quick facts');
+  const qaText = text(html.slice(qa, facts));
+  for (const [a, b, c] of ANUBIS_CHAIN) assert.ok(qaText.includes(`${a} + ${b} gives ${c}`), `${a} + ${b}`);
+  assert.equal((html.match(/<strong>Unverified:<\/strong>/g) || []).length, 1, 'one consolidated Unverified label');
+  assert.ok(html.includes('id="unverified"') && /What we have not verified/.test(html));
+});
+
+test('the Anubis Pal page shows the checked route and links to the caveats', { skip: !built && 'run npm run build first' }, () => {
+  const html = page('/pals/anubis/');
+  const t = text(html);
+  for (const [a, b, c] of ANUBIS_CHAIN) assert.ok(t.includes(`${a} ${b} gives ${c}`) || t.includes(`${a} + ${b}`) || t.includes(`${b} gives ${c}`), `${a} + ${b}`);
+  assert.ok(html.includes('/guide/how-to-breed-anubis/#unverified'));
+  assert.match(t, /checked against our breeding table/);
+});

@@ -321,6 +321,12 @@ ${related('/guide/how-breeding-works/', '/guide/breeding-farm-and-cakes/', '/gui
       body: `<h1>How to breed Anubis in Palworld 1.0</h1>
 <p class="lead">Anubis is one of the most searched breeding targets. In the 1.0 data it hatches from many pairs. How short your route is depends mostly on which higher-level Pals you can catch.</p>
 ${versionBox()}
+${short ? `<section class="card insight" aria-label="Quick answer">
+<h2>Quick answer</h2>
+<p>The shortest chain in our breeding table takes <strong>${short.steps.length} steps</strong>. Each pair below hatches exactly the Pal shown (checked against our data):</p>
+<ol class="plain">${short.steps.map((s) => `<li>${a(s.a)} + ${a(s.b)} gives ${a(s.child)}</li>`).join('')}</ol>
+<p>You need to own ${short.starters.map((i) => a(i)).join(', ')}, with one male and one female for each step. The data does not show where to catch them or when you can unlock them; see <a href="#unverified">what we have not verified</a>.</p>
+</section>` : ''}
 <h2>Quick facts (from the data)</h2>
 <ul>
   <li>Breeding power: <strong>${pals[an].power}</strong>, number ${A.powerRank[an]} of ${sum.palCount} from the lowest (see the <a href="/guide/breeding-power-chart/">chart</a>).</li>
@@ -328,23 +334,29 @@ ${versionBox()}
   <li>It follows the normal breeding power rule. It is not a special recipe, and gender does not change the result.</li>
   ${wl ? `<li>Wild level in the game data: ${wl[0]}–${wl[1]}. Where it spawns is not modelled.</li>` : ''}
 </ul>
-${short ? `<h2>A short route: 4 breeding steps</h2>
-<p>This chain uses two special recipes, ${a(idx('Relaxaurus Lux'))} and ${a(idx('Jormuntide Ignis'))}. We checked every step against our breeding table, and each pair hatches exactly the Pal shown:</p>
+${short ? `<h2>The ${short.steps.length}-step route in detail</h2>
+<p>This chain uses two special recipes, ${a(idx('Relaxaurus Lux'))} and ${a(idx('Jormuntide Ignis'))}. Starting Pals and their wild levels in the data: ${short.starters.map((i) => `${a(i)} (${wildText(i)})`).join(', ')}.</p>
 ${stepList(short.steps)}
-<p>You start with ${short.starters.map((i) => `${a(i)} (wild level ${wildText(i)})`).join(', ')}. Each step needs one male and one female.</p>
-<p class="note">${icon('info')}<span><strong>What this does and does not show.</strong> The data confirms what each pair hatches. It does not show where these Pals spawn, when you can first catch them, or what level you need to unlock the Breeding Farm. Some published guides describe the same chain with an early unlock level; <strong>unverified:</strong> we did not read them in full and could not confirm that level. Note that the starting Pals have high wild levels in the data (for example, ${a(idx('Moldron Cryst'))} is level ${wildText(idx('Moldron Cryst'))}).</span></p>` : ''}
+<p class="muted small">The starting Pals have high wild levels in the data (for example, ${a(idx('Moldron Cryst'))} is level ${wildText(idx('Moldron Cryst'))}), so this route is short in steps but not necessarily easy to start.</p>` : ''}
 <h2>How many steps by wild level you can catch</h2>
 <p>This is the planner's fewest-steps answer if you can obtain every wild-catchable Pal up to a wild level, and nothing else. It is a way to compare routes, not a play-through.</p>
 ${table(['If you can catch Pals up to', 'Pals available', 'Fewest breeding steps'], capRows)}
 <p class="muted small">Wild level here is the lowest wild level in the game data. The first row (level 10 or lower) is a theoretical minimum-level start, not a practical route. ${wl ? `Anubis itself has wild level ${wl[0]}–${wl[1]} in the data, so at that level it can also be caught directly.` : ''} Species only; passives and IVs are not planned. Tick the Pals you really own on <a href="/my-pals/">My Pals</a> and use the <a href="/planner/#t=anubis">planner</a> for your own route.</p>
 <h2>Do older recipes still work?</h2>
-<p>Not in the 1.0 data used here. <strong>Unverified:</strong> we have not linked a specific older guide, so we cannot show who listed these pairs or when, and we have not tested these pairs in the live game. Here is what each pair hatches in this data:</p>
+<p>Not in the 1.0 data used here. This is what each older pair hatches in our data (unverified in the live game, see below):</p>
 ${table(['Old recipe', 'Hatches in 1.0 data', 'Still Anubis?'], old.map(([x, y]) => { const c = childOf(data, idx(x), idx(y)).child; return tr(`${a(idx(x))} + ${a(idx(y))}`, c == null ? 'Depends on gender' : a(c), c === an ? 'Yes' : 'No'); }))}
-<p><strong>Penking + Bushi:</strong> our data says this pair hatches ${a(pbChild)} (power ${pals[pb].power} and ${pals[bu].power}, rounded average ${Math.floor((pals[pb].power + pals[bu].power + 1) / 2)}, nearest Pal ${pals[pbChild].power}). <strong>Unverified:</strong> some pages we saw in search results still connect Penking + Bushi with Anubis in 1.0; we did not read them in full, and we have not tested the pair in the game. Until it is confirmed in the game, treat both claims as unconfirmed.</p>
+<p><strong>Penking + Bushi:</strong> our data says this pair hatches ${a(pbChild)} (power ${pals[pb].power} and ${pals[bu].power}, rounded average ${Math.floor((pals[pb].power + pals[bu].power + 1) / 2)}, nearest Pal ${pals[pbChild].power}). This result is unverified in the game.</p>
 <h2>Easiest pairs of wild-catchable parents</h2>
 <p>${esc(rankNote)}</p>
 ${easyTable(an, 6)}
-<p class="muted small">Each of these needs only one breeding step, but every parent has a wild level of 46 or higher in the data. The 4-step route and the table above show how the number of steps changes with the level you can catch.</p>
+<p class="muted small">Each of these needs only one breeding step, but every parent has a wild level of 46 or higher in the data. The route and the table above show how the number of steps changes with the level you can catch.</p>
+<h2 id="unverified">What we have not verified</h2>
+<ul>
+  <li><strong>Unverified:</strong> the level at which you can unlock the Breeding Farm or first catch the route's Pals. Some published guides describe the same chain with an early unlock level; we did not read them in full and could not confirm that level.</li>
+  <li>Older recipes: we have not linked a specific older guide, so we cannot show who listed the pairs above or when, and we have not tested those pairs in the live game.</li>
+  <li>Penking + Bushi: some pages we saw in search results still connect Penking + Bushi with Anubis in 1.0. We did not read them in full and have not tested the pair in the game, so treat both our Sibelyx result and those claims as unverified until checked in the game.</li>
+  <li>Spawn locations and passives or IVs are not covered by this data.</li>
+</ul>
 <h2>Tips</h2>
 <ul>
   <li>Use the <a href="/find/#t=anubis">parent finder</a> with the "only pairs I own" filter to see what you can already make.</li>

@@ -66,6 +66,10 @@ test('internal links point to pages that exist', { skip: !built }, () => {
   }
 });
 
+test('sitemap-pages.xml is an identical copy of sitemap.xml', { skip: !built }, () => {
+  assert.equal(readFileSync(join(dist, 'sitemap-pages.xml'), 'utf8'), readFileSync(join(dist, 'sitemap.xml'), 'utf8'));
+});
+
 test('sitemap lists every indexable page and robots.txt points to it', { skip: !built }, () => {
   const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   const locs = new Set([...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]));

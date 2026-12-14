@@ -503,11 +503,15 @@ writePage({
 // ---------- sitemap, robots, ads.txt ----------
 
 const today = meta.importedOn;
-writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map((p) => `  <url><loc>${absUrl(p)}</loc><lastmod>${lastmods.get(p) || today}</lastmod></url>`).join('\n')}
 </urlset>
-`);
+`;
+writeFileSync(join(dist, 'sitemap.xml'), sitemapXml);
+// An identical copy under a second name. Search Console can get stuck on "Couldn't fetch"
+// for one sitemap URL; submitting the copy gives it a fresh entry. Same URLs, same content.
+writeFileSync(join(dist, 'sitemap-pages.xml'), sitemapXml);
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${absUrl('/sitemap.xml')}\n`);
 if (config.ads.adsenseClient) {
   const pub = config.ads.adsenseClient.replace(/^ca-/, '');

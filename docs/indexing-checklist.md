@@ -53,3 +53,7 @@ The other Pal pages are found through the sitemap and the directory page; do not
 2. In Search Console, open the sitemap page and confirm it was read (322 URLs expected).
 3. Use URL Inspection > Request indexing for `/guide/`, `/guide/how-to-breed-anubis/` and `/data-changelog/` only (the daily quota is small).
 4. Do not resubmit or remove the sitemap.
+
+
+## Second sitemap (if "Couldn't fetch" stays stuck)
+The build also writes `sitemap-pages.xml`, an identical copy of `sitemap.xml`. In Search Console, Sitemaps, add `sitemap-pages.xml` (type only that, after the property address). Do not remove the first one.
